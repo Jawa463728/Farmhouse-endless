@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0a0d17" />
+  <title>Farmhouse - the game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="screen active">
+      <div class="panel hero-panel">
+        <div class="eyebrow">FARMHOUSE PRESENTS</div>
+        <h1>Farmhouse - the game</h1>
+        <p class="subtitle">Bounce upward, hit your item for a massive boost, and keep ahead of whatever is chasing you.</p>
+        <button id="startButton" class="big-button">PLAY</button>
+        <p class="controls-copy">Best on mobile · tilt to steer · drag as backup · desktop uses A/D or ←/→</p>
+      </div>
+    </section>
+
+    <section id="select" class="screen">
+      <div class="panel wide-panel">
+        <div class="eyebrow">CHOOSE YOUR CHARACTER</div>
+        <h2>Pick one</h2>
+        <div id="characterCards" class="cards"></div>
+        <button id="selectBack" class="secondary-button">BACK</button>
+      </div>
+    </section>
+
+    <section id="tiltSetup" class="screen">
+      <div class="panel hero-panel">
+        <div class="eyebrow">MOBILE CONTROLS</div>
+        <h2>Use tilt steering?</h2>
+        <p class="subtitle">Tilt your phone left and right to steer. The game calibrates your current holding angle automatically.</p>
+        <button id="enableTiltButton" class="big-button">ENABLE TILT</button>
+        <button id="skipTiltButton" class="secondary-button">USE TOUCH INSTEAD</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div id="hud">
+        <div class="hud-block">
+          <span id="hudName">KAT</span>
+          <span id="hudHearts">♥♥♥</span>
+        </div>
+        <div class="hud-block center">
+          <span id="hudHeight">0m</span>
+          <span id="hudCollect">0</span>
+        </div>
+        <div class="hud-block right">
+          <span id="hudControl">TILT</span>
+          <span id="hudBest">BEST 0m</span>
+        </div>
+      </div>
+
+      <div id="canvasWrap">
+        <canvas id="game" width="540" height="960" aria-label="Vertical platform game"></canvas>
+        <div id="touchHint">
+          <div id="touchHintMain">TILT TO STEER</div>
+          <small id="touchHintSub">Drag anywhere if you prefer</small>
+        </div>
+        <div id="messageBox" class="message-box"></div>
+
+        <div id="pauseOverlay" class="overlay hidden">
+          <div class="panel small-panel">
+            <h2>PAUSED</h2>
+            <button id="resumeButton" class="big-button">RESUME</button>
+            <button id="recalibrateButton" class="secondary-button">RECALIBRATE TILT</button>
+            <button id="restartButton" class="secondary-button">RESTART</button>
+            <button id="quitButton" class="secondary-button">QUIT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOver" class="screen">
+      <div class="panel hero-panel">
+        <div class="eyebrow">RUN OVER</div>
+        <h2 id="gameOverTitle">0m</h2>
+        <p id="gameOverCopy"></p>
+        <button id="retryButton" class="big-button">TRY AGAIN</button>
+        <button id="gameOverMenuButton" class="secondary-button">CHARACTER SELECT</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
